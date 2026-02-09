@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - JobTracker{% endblock %}
+
+{% block content %}
+<h1>Dashboard</h1>
+<p>Total jobs tracked: {{ total }}</p>
+<ul>
+    <li>Applied: {{ applied }}</li>
+    <li>Interview: {{ interview }}</li>
+    <li>Rejected: {{ rejected }}</li>
+    <li>Not Applied: {{ not_applied }}</li>
+</ul>
+{% endblock %}
+

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Tasks - JobTracker{% endblock %}
+
+{% block content %}
+<h1>Tasks</h1>
+
+<form method="POST">
+    <label for="name">Job Name:</label><br>
+    <input type="text" name="name" required><br><br>
+
+    <label for="status">Status:</label><br>
+    <select name="status" required>
+        <option value="Not Applied">Not Applied</option>
+        <option value="Applied">Applied</option>
+        <option value="Interview">Interview</option>
+        <option value="Rejected">Rejected</option>
+    </select><br><br>
+
+    <button type="submit">Add Job</button>
+</form>
+
+<h2>Tracked Jobs:</h2>
+<table border="1" cellpadding="5">
+    <tr>
+        <th>ID</th>
+        <th>Job Name</th>
+        <th>Status</th>
+    </tr>
+    {% for job in jobs %}
+    <tr>
+        <td>{{ job.id }}</td>
+        <td>{{ job.name }}</td>
+        <td>{{ job.status }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

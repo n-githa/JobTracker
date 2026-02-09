@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Notifications - JobTracker{% endblock %}
+
+{% block content %}
+<h1>Notifications</h1>
+
+<ul>
+    {% for note in notifications %}
+    <li>
+        {% if not note.read_status %}🔔{% endif %} {{ note.message }}
+    </li>
+    {% else %}
+    <li>No notifications yet.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

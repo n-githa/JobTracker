@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Experience - JobTracker{% endblock %}
+
+{% block content %}
+<h1>Experience</h1>
+
+<form method="POST">
+    <label>Role:</label><br>
+    <input type="text" name="role" required><br><br>
+
+    <label>Company:</label><br>
+    <input type="text" name="company" required><br><br>
+
+    <label>Start Date:</label><br>
+    <input type="text" name="start_date"><br><br>
+
+    <label>End Date:</label><br>
+    <input type="text" name="end_date"><br><br>
+
+    <label>Description:</label><br>
+    <textarea name="description"></textarea><br><br>
+
+    <button type="submit">Add Experience</button>
+</form>
+
+<h2>Past Experiences</h2>
+<ul>
+    {% for exp in experiences %}
+    <li>{{ exp.role }} at {{ exp.company }} ({{ exp.start_date }} - {{ exp.end_date }})</li>
+    {% endfor %}
+</ul>
+{% endblock %}
